@@ -35,7 +35,9 @@ jobs:
         run: go test ./...
 
       - name: Build site
-        run: go run ./cmd/blog/ web/ dist/
+        run: |
+          go run ./cmd/blog/ web/ dist/
+          cp CNAME dist/CNAME
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v6
