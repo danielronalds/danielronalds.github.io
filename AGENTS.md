@@ -14,7 +14,7 @@ This personal site uses a Go static site generator to turn Markdown from `web/` 
 - `web/index.md` is the homepage. A nested `index.md` becomes its directory's `index.html`. Other pages get their own directory, so `web/posts/hello.md` becomes `dist/posts/hello/index.html`.
 - `cmd/blog/` is the CLI entry point. It accepts a source directory and a destination directory.
 - `internal/parsing/` discovers routes and renders GitHub Flavored Markdown with Goldmark. Route discovery skips hidden paths, symlinks, and files without the lowercase `.md` extension, and rejects duplicate destinations. Markdown rendering allows raw HTML from repository-authored content. Tests for both behaviors live alongside the parser code.
-- `internal/generation/` writes pages, and `internal/view/templates/root.tmpl.html` is the shared HTML template.
+- `internal/generation/` writes pages using the shared HTML template in `web/templates/`. It copies `web/assets/` to `dist/assets/`, so templates and Markdown can use URLs such as `/assets/style.css`.
 
 ## Deployment
 

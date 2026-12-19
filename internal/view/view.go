@@ -1,63 +1,31 @@
 package view
 
 import (
-	"bytes"
-	"crypto/sha256"
-	"embed"
-	"fmt"
 	"html/template"
 	"io"
-	"os"
-	"path"
-	"path/filepath"
+	"io/fs"
 
 	"github.com/danielronalds/danielronalds.github.io/internal/site"
 )
 
-//go:embed templates/root.tmpl.html
-var templateFiles embed.FS
-
-var rootTemplate = template.Must(template.ParseFS(templateFiles, "templates/root.tmpl.html"))
-
-//go:embed assets/style.css
-var stylesheet []byte
-
-//go:embed assets/JetBrainsMonoNerdFontMono-Regular.woff2
-var font []byte
-
-//go:embed assets/JetBrainsMonoNerdFontMono-Regular.LICENSE.txt
-var fontLicense []byte
-
-var assetVersion = sha256.Sum256(bytes.Join([][]byte{stylesheet, font, fontLicense}, nil))
-var assetPath = path.Join("assets", fmt.Sprintf("%x", assetVersion[:8]))
+type View struct {
+	rootTemplate *template.Template
+}
 
 type rootData struct {
-	Content       template.HTML
-	StylesheetURL string
+	Content template.HTML
 }
 
-func Render(writer io.Writer, content site.HTMLContent) error {
-	return rootTemplate.ExecuteTemplate(writer, "root", rootData{
-		Content:       template.HTML(content),
-		StylesheetURL: "/" + path.Join(assetPath, "style.css"),
+func Load(source fs.FS) (*View, error) {
+	rootTemplate, err := template.ParseFS(source, "templates/root.tmpl.html")
+	if err != nil {
+		return nil, err
+	}
+	return &View{rootTemplate: rootTemplate}, nil
+}
+
+func (view *View) Render(writer io.Writer, content site.HTMLContent) error {
+	return view.rootTemplate.ExecuteTemplate(writer, "root", rootData{
+		Content: template.HTML(content),
 	})
-}
-
-func WriteAssets(destination string) error {
-	directory := filepath.Join(destination, filepath.FromSlash(assetPath))
-	if err := os.MkdirAll(directory, 0o755); err != nil {
-		return err
-	}
-
-	assets := map[string][]byte{
-		"style.css": stylesheet,
-		"JetBrainsMonoNerdFontMono-Regular.woff2":       font,
-		"JetBrainsMonoNerdFontMono-Regular.LICENSE.txt": fontLicense,
-	}
-	for name, content := range assets {
-		if err := os.WriteFile(filepath.Join(directory, name), content, 0o644); err != nil {
-			return err
-		}
-	}
-	return nil
 }

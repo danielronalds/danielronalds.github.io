@@ -1,3 +1,3 @@
 # Writing
 
-Build logs, technical notes, and longer essays about software. The first post is still in the works.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean commodo ligula eget dolor. Aenean massa.

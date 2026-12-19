@@ -1,7 +1,7 @@
 # Projects
 
-A place for things I’ve built, from small experiments to projects I keep coming back to.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.
 
 ## This website
 
-I’m building this site with a small Go program that turns Markdown files into pages. It gives me a place to write and a project I can keep tinkering with.
+Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.

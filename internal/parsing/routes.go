@@ -48,6 +48,9 @@ func ParseRoutes(logger *slog.Logger, srcDir, destDir string) ([]site.Route, err
 		}
 
 		if entry.IsDir() {
+			if path == filepath.Join(srcDir, "assets") {
+				return fs.SkipDir
+			}
 			return nil
 		}
 

@@ -1,5 +1,5 @@
 # Reading List
 
-Essays I’ve found worth reading, especially ones that have shaped how I think about software. I’ll include a short note with each link about the idea I took away or the opinion it changed.
+Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
 
-I’ll add the first essays here soon.
+Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu libero sit amet quam egestas semper.
