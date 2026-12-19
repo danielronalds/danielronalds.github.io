@@ -6,3 +6,8 @@ type Route struct {
 }
 
 type HTMLContent string
+
+type NavigationLink struct {
+	Label string
+	URL   string
+}

@@ -15,12 +15,12 @@ func handleBuild(args []string) (int, error) {
 	}
 
 	srcDir, destDir := args[0], args[1]
-	routes, err := parsing.ParseRoutes(slog.Default(), srcDir, destDir)
+	routes, navigation, err := parsing.ParseRoutes(slog.Default(), srcDir, destDir)
 	if err != nil {
 		return errCodeFailedToParseRoutes, fmt.Errorf("an error occurred: %w", err)
 	}
 
-	if err := generation.Generate(srcDir, destDir, routes, parsing.ParseMarkdown); err != nil {
+	if err := generation.Generate(srcDir, destDir, routes, navigation, parsing.ParseMarkdown); err != nil {
 		return errCodeFailedToGenerate, fmt.Errorf("an error occurred: %w", err)
 	}
 

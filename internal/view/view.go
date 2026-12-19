@@ -13,7 +13,8 @@ type View struct {
 }
 
 type rootData struct {
-	Content template.HTML
+	Content    template.HTML
+	Navigation []site.NavigationLink
 }
 
 func Load(source fs.FS) (*View, error) {
@@ -24,8 +25,9 @@ func Load(source fs.FS) (*View, error) {
 	return &View{rootTemplate: rootTemplate}, nil
 }
 
-func (view *View) Render(writer io.Writer, content site.HTMLContent) error {
+func (view *View) Render(writer io.Writer, content site.HTMLContent, navigation []site.NavigationLink) error {
 	return view.rootTemplate.ExecuteTemplate(writer, "root", rootData{
-		Content: template.HTML(content),
+		Content:    template.HTML(content),
+		Navigation: navigation,
 	})
 }

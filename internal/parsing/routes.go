@@ -4,22 +4,26 @@ import (
 	"fmt"
 	"io/fs"
 	"log/slog"
+	"net/url"
 	"os"
 	"path/filepath"
+	"slices"
 	"sort"
 	"strings"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/danielronalds/danielronalds.github.io/internal/site"
 )
 
-func ParseRoutes(logger *slog.Logger, srcDir, destDir string) ([]site.Route, error) {
+func ParseRoutes(logger *slog.Logger, srcDir, destDir string) ([]site.Route, []site.NavigationLink, error) {
 	sourceInfo, err := os.Lstat(srcDir)
 	if err != nil {
-		return nil, fmt.Errorf("inspect source directory %q: %w", srcDir, err)
+		return nil, nil, fmt.Errorf("inspect source directory %q: %w", srcDir, err)
 	}
 
 	if !sourceInfo.IsDir() {
-		return nil, fmt.Errorf("source path %q is not a directory", srcDir)
+		return nil, nil, fmt.Errorf("source path %q is not a directory", srcDir)
 	}
 
 	routes := make([]site.Route, 0)
@@ -86,12 +90,41 @@ func ParseRoutes(logger *slog.Logger, srcDir, destDir string) ([]site.Route, err
 		return nil
 	})
 	if err != nil {
-		return nil, fmt.Errorf("parse routes from %q: %w", srcDir, err)
+		return nil, nil, fmt.Errorf("parse routes from %q: %w", srcDir, err)
 	}
 
 	sort.Slice(routes, func(leftIndex, rightIndex int) bool {
 		return routes[leftIndex].Src < routes[rightIndex].Src
 	})
 
-	return routes, nil
+	return routes, navigationLinks(routes, destDir), nil
+}
+
+func navigationLinks(routes []site.Route, destDir string) []site.NavigationLink {
+	destinationRoot := filepath.Clean(destDir)
+	var navigation []site.NavigationLink
+	for _, route := range routes {
+		directory := filepath.Dir(route.Dest)
+		switch {
+		case directory == destinationRoot:
+			navigation = slices.Insert(navigation, 0, site.NavigationLink{Label: "Home", URL: "/"})
+		case filepath.Dir(directory) == destinationRoot:
+			folderName := filepath.Base(directory)
+			words := strings.Fields(strings.ReplaceAll(folderName, "-", " "))
+			for index, word := range words {
+				firstRune, size := utf8.DecodeRuneInString(word)
+				words[index] = string(unicode.ToTitle(firstRune)) + word[size:]
+			}
+			label := strings.Join(words, " ")
+			if label == "" {
+				label = folderName
+			}
+			navigation = append(navigation, site.NavigationLink{
+				Label: label,
+				URL:   "/" + url.PathEscape(folderName) + "/",
+			})
+		}
+	}
+
+	return navigation
 }
