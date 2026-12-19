@@ -1,7 +1,7 @@
 [tools]
+air = "1.68.0"
 go = "1.26.3"
 gotestsum = "latest"
-python = "3.14.2"
 
 [tasks.dev]
 description = "Run the project"
@@ -12,6 +12,9 @@ description = "Run the tests"
 run = "gotestsum -- ./..."
 
 [tasks.serve]
-description = "Build and serve the generated site"
-depends = ["dev"]
-run = "python -m http.server 8000 --bind 127.0.0.1 --directory dist/"
+description = "Build and serve the site with browser live reload"
+run = '''
+app_port="${BLOG_APP_PORT:-8011}"
+exec air --proxy.proxy_port "${BLOG_PROXY_PORT:-8000}" --proxy.app_port "$app_port" \
+  -- -addr "127.0.0.1:$app_port" dist/
+'''
