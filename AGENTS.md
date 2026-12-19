@@ -6,8 +6,18 @@ This personal site uses a Go static site generator to turn Markdown from `web/` 
 
 - `mise run dev` or `go run ./cmd/blog/ web/ dist/` builds the site.
 - `mise run test` runs the Go tests through gotestsum. `go test ./...` runs the same suite directly and is the command used in CI.
-- `mise run serve` builds and serves the site at `http://127.0.0.1:8000`.
+- `mise run serve` builds and serves the site with browser live reload at `http://127.0.0.1:8000`. Air proxies requests to the Go server on port `8011`.
 - The generator removes its destination directory before writing HTML. Use `dist/` or a dedicated temporary directory as the destination. `dist/` is generated and gitignored.
+
+### Previews in separate worktrees
+
+Each worktree has its own `dist/` and `.air/` directories. Ports are shared across worktrees on the same machine. When another preview is running, choose two free ports for your worktree. The following command uses ports 8020 and 8021.
+
+```sh
+BLOG_PROXY_PORT=8020 BLOG_APP_PORT=8021 mise run serve
+```
+
+Open the proxy URL, `http://127.0.0.1:8020/` in this example, to get browser live reload. The overrides apply only to that invocation.
 
 ## Source layout
 

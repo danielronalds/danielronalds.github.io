@@ -1,0 +1,14 @@
+tmp_dir = ".air"
+
+[build]
+cmd = "go build -o .air/blog ./cmd/blog && ./.air/blog web/ dist/"
+entrypoint = ["./.air/blog", "serve"]
+include_dir = ["web", "cmd", "internal"]
+include_ext = ["*"]
+include_file = ["go.mod", "go.sum"]
+exclude_dir = ["dist"]
+stop_on_error = true
+
+[proxy]
+enabled = true
+bind = "127.0.0.1"
