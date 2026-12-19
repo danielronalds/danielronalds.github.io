@@ -7,7 +7,6 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
-	"slices"
 	"sort"
 	"strings"
 	"unicode"
@@ -97,17 +96,23 @@ func ParseRoutes(logger *slog.Logger, srcDir, destDir string) ([]site.Route, []s
 		return routes[leftIndex].Src < routes[rightIndex].Src
 	})
 
-	return routes, navigationLinks(routes, destDir), nil
+	navigation, err := navigationLinks(routes, destDir)
+	if err != nil {
+		return nil, nil, err
+	}
+	return routes, navigation, nil
 }
 
-func navigationLinks(routes []site.Route, destDir string) []site.NavigationLink {
+func navigationLinks(routes []site.Route, destDir string) ([]site.NavigationLink, error) {
 	destinationRoot := filepath.Clean(destDir)
 	var navigation []site.NavigationLink
+	weights := make(map[string]int)
 	for _, route := range routes {
 		directory := filepath.Dir(route.Dest)
+		var link site.NavigationLink
 		switch {
 		case directory == destinationRoot:
-			navigation = slices.Insert(navigation, 0, site.NavigationLink{Label: "Home", URL: "/"})
+			link = site.NavigationLink{Label: "Home", URL: "/"}
 		case filepath.Dir(directory) == destinationRoot:
 			folderName := filepath.Base(directory)
 			words := strings.Fields(strings.ReplaceAll(folderName, "-", " "))
@@ -119,12 +124,34 @@ func navigationLinks(routes []site.Route, destDir string) []site.NavigationLink 
 			if label == "" {
 				label = folderName
 			}
-			navigation = append(navigation, site.NavigationLink{
+			link = site.NavigationLink{
 				Label: label,
 				URL:   "/" + url.PathEscape(folderName) + "/",
-			})
+			}
+		default:
+			continue
 		}
+		_, metadata, err := readMarkdown(route.Src)
+		if err != nil {
+			return nil, err
+		}
+		if value, exists := metadata["nav_weight"]; exists {
+			weight, ok := value.(int)
+			if !ok {
+				return nil, fmt.Errorf("nav_weight in %q must be an integer", route.Src)
+			}
+			weights[link.URL] = weight
+		}
+		navigation = append(navigation, link)
 	}
 
-	return navigation
+	sort.SliceStable(navigation, func(leftIndex, rightIndex int) bool {
+		leftWeight, leftWeighted := weights[navigation[leftIndex].URL]
+		rightWeight, rightWeighted := weights[navigation[rightIndex].URL]
+		if leftWeighted != rightWeighted {
+			return leftWeighted
+		}
+		return leftWeight < rightWeight
+	})
+	return navigation, nil
 }

@@ -23,6 +23,9 @@ func TestParseRoutesProducesRoutesForExampleTree(t *testing.T) {
 	writeTestFile(t, filepath.Join(srcDir, "projects.md"))
 	writeTestFile(t, filepath.Join(srcDir, "index.md"))
 	writeTestFile(t, filepath.Join(srcDir, "posts", "building-wade.md"))
+	writeMarkdownFile(t, filepath.Join(srcDir, "projects.md"), "---\nnav_weight: 0\n---\n")
+	writeMarkdownFile(t, filepath.Join(srcDir, "posts", "index.md"), "---\nnav_weight: 0\n---\n")
+	writeMarkdownFile(t, filepath.Join(srcDir, "posts", "building-wade.md"), "---\nnav_weight: -10\n---\n")
 
 	routes, navigation, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
 	if err != nil {
@@ -41,9 +44,9 @@ func TestParseRoutesProducesRoutesForExampleTree(t *testing.T) {
 	}
 
 	expectedNavigation := []site.NavigationLink{
-		{Label: "Home", URL: "/"},
 		{Label: "Posts", URL: "/posts/"},
 		{Label: "Projects", URL: "/projects/"},
+		{Label: "Home", URL: "/"},
 		{Label: "Recommended Readings", URL: "/recommended-readings/"},
 	}
 	if !reflect.DeepEqual(navigation, expectedNavigation) {

@@ -1,3 +1,7 @@
+---
+nav_weight: 40
+---
+
 # Reading List
 
 Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.
