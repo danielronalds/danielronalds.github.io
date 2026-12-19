@@ -12,9 +12,27 @@ import (
 
 type MarkdownParser func(path string) (site.HTMLContent, error)
 
-func Generate(destDir string, routes []site.Route, parseMarkdown MarkdownParser) error {
+func Generate(srcDir, destDir string, routes []site.Route, parseMarkdown MarkdownParser) error {
+	source, err := os.OpenRoot(srcDir)
+	if err != nil {
+		return fmt.Errorf("open source directory: %w", err)
+	}
+	defer source.Close()
+
+	siteView, err := view.Load(source.FS())
+	if err != nil {
+		return fmt.Errorf("load root template: %w", err)
+	}
+
 	if err := os.RemoveAll(destDir); err != nil {
 		return fmt.Errorf("clean destination directory %q: %w", destDir, err)
+	}
+	if len(routes) == 0 {
+		return nil
+	}
+
+	if err := copyAssets(source.FS(), destDir); err != nil {
+		return fmt.Errorf("copy site assets: %w", err)
 	}
 
 	for _, route := range routes {
@@ -24,7 +42,7 @@ func Generate(destDir string, routes []site.Route, parseMarkdown MarkdownParser)
 		}
 
 		var renderedPage bytes.Buffer
-		if err := view.Render(&renderedPage, content); err != nil {
+		if err := siteView.Render(&renderedPage, content); err != nil {
 			return fmt.Errorf("render source %q for destination %q: %w", route.Src, route.Dest, err)
 		}
 

@@ -1,0 +1,39 @@
+{{ define "root" }}
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Daniel Ronalds</title>
+	<style>
+		:root {
+			color-scheme: dark;
+			background-color: #17181c;
+			color: #f8f8f2;
+		}
+	</style>
+	<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+	<header class="site-rail">
+		<img class="headshot" src="/assets/headshot.jpg" alt="Daniel Ronalds" width="976" height="1075">
+		<nav class="site-nav" aria-label="Main navigation">
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/projects/">Projects</a></li>
+				<li><a href="/posts/">Writing</a></li>
+				<li><a href="/reading/">Reading List</a></li>
+				<li><a href="/about/">About</a></li>
+			</ul>
+		</nav>
+		<ul class="profiles" aria-label="Social profiles">
+			<li><a href="https://github.com/danielronalds"><span class="profile-icon" aria-hidden="true">&#xf09b;</span>GitHub</a></li>
+			<li><a href="https://www.linkedin.com/in/danielronalds/"><span class="profile-icon" aria-hidden="true">&#xf08c;</span>LinkedIn</a></li>
+		</ul>
+	</header>
+	<main class="markdown">
+		{{ .Content }}
+	</main>
+</body>
+</html>
+{{ end }}

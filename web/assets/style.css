@@ -1,0 +1,107 @@
+@font-face {
+	font-family: "JetBrains Mono Nerd Font";
+	src: url("JetBrainsMonoNerdFontMono-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+body {
+	box-sizing: border-box;
+	display: grid;
+	align-items: start;
+	grid-template-columns: minmax(5.5rem, 11rem) minmax(0, 1fr);
+	column-gap: clamp(1rem, 5vw, 2.5rem);
+	max-width: 66rem;
+	margin: 0 auto;
+	padding: clamp(1rem, 5vw, 3rem);
+	font: 1rem/1.55 system-ui, sans-serif;
+}
+
+.site-rail,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "JetBrains Mono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+a:any-link {
+	color: inherit;
+	overflow-wrap: anywhere;
+	text-underline-offset: 0.2em;
+}
+
+.site-rail {
+	padding-block-start: 0.4rem;
+	font-size: 0.78rem;
+}
+
+.headshot {
+	display: block;
+	width: min(100%, 7rem);
+	height: auto;
+	aspect-ratio: 1;
+	object-fit: cover;
+	object-position: 50% 42%;
+	border-radius: 50%;
+	margin-bottom: 1.25rem;
+}
+
+.site-nav ul,
+.profiles {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.site-nav li + li {
+	margin-top: 0.45rem;
+}
+
+.profiles {
+	margin-top: 1rem;
+}
+
+.profiles a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 1.75rem;
+}
+
+.profile-icon {
+	flex: none;
+	font-size: 1rem;
+	line-height: 1;
+}
+
+.markdown {
+	min-width: 0;
+	max-width: 65ch;
+}
+
+.markdown > :first-child {
+	margin-top: 0;
+}
+
+.markdown > :last-child {
+	margin-bottom: 0;
+}
+
+.markdown img {
+	max-width: 100%;
+	height: auto;
+}
+
+.markdown pre {
+	overflow-x: auto;
+}
+
+@media (max-width: 520px) {
+	body {
+		grid-template-columns: 5rem minmax(0, 1fr);
+	}
+}

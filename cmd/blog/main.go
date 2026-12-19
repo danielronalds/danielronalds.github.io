@@ -24,7 +24,7 @@ func main() {
 		os.Exit(errCodeFailedToParseRoutes)
 	}
 
-	if err := generation.Generate(destDir, routes, parsing.ParseMarkdown); err != nil {
+	if err := generation.Generate(srcDir, destDir, routes, parsing.ParseMarkdown); err != nil {
 		fmt.Fprintf(os.Stderr, "an error occurred: %s\n", err.Error())
 		os.Exit(errCodeFailedToGenerate)
 	}
