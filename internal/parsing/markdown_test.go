@@ -37,6 +37,19 @@ A paragraph with a [link](https://example.com).
 	}
 }
 
+func TestParseMarkdownOmitsFrontMatter(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "writing.md")
+	writeMarkdownFile(t, path, "---\r\nnav_weight: 20\r\n---\r\n\r\n# Writing\r\n")
+
+	content, err := ParseMarkdown(path)
+	if err != nil {
+		t.Fatalf("ParseMarkdown() error = %v", err)
+	}
+	if content != "<h1>Writing</h1>\n" {
+		t.Errorf("ParseMarkdown() = %q, want just the heading", content)
+	}
+}
+
 func TestParseMarkdownEnablesGitHubFlavouredMarkdown(t *testing.T) {
 	path := filepath.Join(t.TempDir(), "document.md")
 	writeMarkdownFile(t, path, `~~Removed~~
