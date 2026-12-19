@@ -5,8 +5,34 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Daniel Ronalds</title>
+	<style>
+		.site-nav {
+			border-bottom: 1px solid #ccc;
+			padding: 0.75rem 0;
+		}
+
+		.site-nav ul {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 0.5rem 1.25rem;
+			list-style: none;
+			margin: 0;
+			padding: 0;
+		}
+	</style>
 </head>
 <body>
+	<header>
+		<nav class="site-nav" aria-label="Main navigation">
+			<ul>
+				<li><a href="/">Home</a></li>
+				<li><a href="/projects/">Projects</a></li>
+				<li><a href="/posts/">Writing</a></li>
+				<li><a href="/reading/">Reading List</a></li>
+				<li><a href="/about/">About</a></li>
+			</ul>
+		</nav>
+	</header>
 	<main class="markdown">
 		{{ .Content }}
 	</main>
