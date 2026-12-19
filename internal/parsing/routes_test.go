@@ -24,7 +24,7 @@ func TestParseRoutesProducesRoutesForExampleTree(t *testing.T) {
 	writeTestFile(t, filepath.Join(srcDir, "index.md"))
 	writeTestFile(t, filepath.Join(srcDir, "posts", "building-wade.md"))
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
+	routes, navigation, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -40,6 +40,16 @@ func TestParseRoutesProducesRoutesForExampleTree(t *testing.T) {
 		t.Errorf("ParseRoutes() = %#v, want %#v", routes, expectedRoutes)
 	}
 
+	expectedNavigation := []site.NavigationLink{
+		{Label: "Home", URL: "/"},
+		{Label: "Posts", URL: "/posts/"},
+		{Label: "Projects", URL: "/projects/"},
+		{Label: "Recommended Readings", URL: "/recommended-readings/"},
+	}
+	if !reflect.DeepEqual(navigation, expectedNavigation) {
+		t.Errorf("ParseRoutes() navigation = %#v, want %#v", navigation, expectedNavigation)
+	}
+
 	if _, err := os.Stat(destDir); !os.IsNotExist(err) {
 		t.Errorf("ParseRoutes() created destination directory, os.Stat() error = %v", err)
 	}
@@ -52,7 +62,7 @@ func TestParseRoutesMapsNestedMarkdownPages(t *testing.T) {
 	pagePath := filepath.Join(srcDir, "posts", "2026", "hello.md")
 	writeTestFile(t, pagePath)
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -75,7 +85,7 @@ func TestParseRoutesOnlyTreatsExactIndexFilenameAsIndexPage(t *testing.T) {
 	writeTestFile(t, filepath.Join(srcDir, "Index.md"))
 	writeTestFile(t, filepath.Join(srcDir, "posts", "index.md"))
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -107,7 +117,7 @@ func TestParseRoutesSkipsUnsupportedFiles(t *testing.T) {
 
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
-	routes, err := ParseRoutes(logger, srcDir, destDir)
+	routes, _, err := ParseRoutes(logger, srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -144,7 +154,7 @@ func TestParseRoutesSkipsHiddenFiles(t *testing.T) {
 
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
-	routes, err := ParseRoutes(logger, srcDir, destDir)
+	routes, _, err := ParseRoutes(logger, srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -173,7 +183,7 @@ func TestParseRoutesSkipsHiddenDirectoriesWithoutTraversingThem(t *testing.T) {
 
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
-	routes, err := ParseRoutes(logger, srcDir, destDir)
+	routes, _, err := ParseRoutes(logger, srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -216,7 +226,7 @@ func TestParseRoutesSkipsSymbolicLinks(t *testing.T) {
 
 	var logs bytes.Buffer
 	logger := slog.New(slog.NewTextHandler(&logs, &slog.HandlerOptions{Level: slog.LevelDebug}))
-	routes, err := ParseRoutes(logger, srcDir, destDir)
+	routes, _, err := ParseRoutes(logger, srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}
@@ -247,7 +257,7 @@ func TestParseRoutesRejectsDestinationCollisions(t *testing.T) {
 	writeTestFile(t, pagePath)
 	writeTestFile(t, indexPath)
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
 	if err == nil {
 		t.Fatal("ParseRoutes() error = nil, want destination collision error")
 	}
@@ -267,7 +277,7 @@ func TestParseRoutesRejectsMissingSourceDirectory(t *testing.T) {
 	tempDir := t.TempDir()
 	srcDir := filepath.Join(tempDir, "missing")
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, filepath.Join(tempDir, "dist"))
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, filepath.Join(tempDir, "dist"))
 	if err == nil {
 		t.Fatal("ParseRoutes() error = nil, want missing source directory error")
 	}
@@ -284,7 +294,7 @@ func TestParseRoutesRejectsSourcePathThatIsAFile(t *testing.T) {
 	srcPath := filepath.Join(tempDir, "web.md")
 	writeTestFile(t, srcPath)
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcPath, filepath.Join(tempDir, "dist"))
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcPath, filepath.Join(tempDir, "dist"))
 	if err == nil {
 		t.Fatal("ParseRoutes() error = nil, want source path type error")
 	}
@@ -304,7 +314,7 @@ func TestParseRoutesReturnsRoutesInSourcePathOrder(t *testing.T) {
 	writeTestFile(t, filepath.Join(srcDir, "middle", "page.md"))
 	writeTestFile(t, filepath.Join(srcDir, "alpha.md"))
 
-	routes, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcDir, destDir)
 	if err != nil {
 		t.Fatalf("ParseRoutes() error = %v", err)
 	}

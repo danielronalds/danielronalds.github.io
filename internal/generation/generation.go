@@ -12,7 +12,7 @@ import (
 
 type MarkdownParser func(path string) (site.HTMLContent, error)
 
-func Generate(srcDir, destDir string, routes []site.Route, parseMarkdown MarkdownParser) error {
+func Generate(srcDir, destDir string, routes []site.Route, navigation []site.NavigationLink, parseMarkdown MarkdownParser) error {
 	source, err := os.OpenRoot(srcDir)
 	if err != nil {
 		return fmt.Errorf("open source directory: %w", err)
@@ -42,7 +42,7 @@ func Generate(srcDir, destDir string, routes []site.Route, parseMarkdown Markdow
 		}
 
 		var renderedPage bytes.Buffer
-		if err := siteView.Render(&renderedPage, content); err != nil {
+		if err := siteView.Render(&renderedPage, content, navigation); err != nil {
 			return fmt.Errorf("render source %q for destination %q: %w", route.Src, route.Dest, err)
 		}
 

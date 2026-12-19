@@ -17,15 +17,15 @@
 <body>
 	<header class="site-rail">
 		<img class="headshot" src="/assets/headshot.jpg" alt="Daniel Ronalds" width="976" height="1075">
+		{{ with .Navigation }}
 		<nav class="site-nav" aria-label="Main navigation">
 			<ul>
-				<li><a href="/">Home</a></li>
-				<li><a href="/projects/">Projects</a></li>
-				<li><a href="/posts/">Writing</a></li>
-				<li><a href="/reading/">Reading List</a></li>
-				<li><a href="/about/">About</a></li>
+				{{ range . }}
+				<li><a href="{{ .URL }}">{{ .Label }}</a></li>
+				{{ end }}
 			</ul>
 		</nav>
+		{{ end }}
 		<ul class="profiles" aria-label="Social profiles">
 			<li><a href="https://github.com/danielronalds"><span class="profile-icon" aria-hidden="true">&#xf09b;</span>GitHub</a></li>
 			<li><a href="https://www.linkedin.com/in/danielronalds/"><span class="profile-icon" aria-hidden="true">&#xf08c;</span>LinkedIn</a></li>
