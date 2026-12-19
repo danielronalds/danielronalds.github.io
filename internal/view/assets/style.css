@@ -1,0 +1,39 @@
+@font-face {
+	font-family: "JetBrains Mono Nerd Font";
+	src: url("JetBrainsMonoNerdFontMono-Regular.woff2") format("woff2");
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+}
+
+body {
+	font-family: system-ui, sans-serif;
+}
+
+.site-nav,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+	font-family: "JetBrains Mono Nerd Font", "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+a:any-link {
+	color: inherit;
+}
+
+.site-nav {
+	border-bottom: 1px solid #85889a;
+	padding: 0.75rem 0;
+}
+
+.site-nav ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem 1.25rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}

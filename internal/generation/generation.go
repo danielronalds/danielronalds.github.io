@@ -38,5 +38,11 @@ func Generate(destDir string, routes []site.Route, parseMarkdown MarkdownParser)
 		}
 	}
 
+	if len(routes) > 0 {
+		if err := view.WriteAssets(destDir); err != nil {
+			return fmt.Errorf("write site assets: %w", err)
+		}
+	}
+
 	return nil
 }
