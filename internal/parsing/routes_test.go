@@ -2,7 +2,9 @@ package parsing
 
 import (
 	"bytes"
+	"errors"
 	"io"
+	"io/fs"
 	"log/slog"
 	"os"
 	"path/filepath"
@@ -284,6 +286,9 @@ func TestParseRoutesRejectsMissingSourceDirectory(t *testing.T) {
 	if err == nil {
 		t.Fatal("ParseRoutes() error = nil, want missing source directory error")
 	}
+	if !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("ParseRoutes() error = %v, want fs.ErrNotExist", err)
+	}
 	if routes != nil {
 		t.Errorf("ParseRoutes() routes = %#v, want nil", routes)
 	}
@@ -296,6 +301,25 @@ func TestParseRoutesRejectsSourcePathThatIsAFile(t *testing.T) {
 	tempDir := t.TempDir()
 	srcPath := filepath.Join(tempDir, "web.md")
 	writeTestFile(t, srcPath)
+
+	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcPath, filepath.Join(tempDir, "dist"))
+	if err == nil {
+		t.Fatal("ParseRoutes() error = nil, want source path type error")
+	}
+	if routes != nil {
+		t.Errorf("ParseRoutes() routes = %#v, want nil", routes)
+	}
+	if !strings.Contains(err.Error(), "is not a directory") {
+		t.Errorf("ParseRoutes() error = %q, want not-a-directory error", err.Error())
+	}
+}
+
+func TestParseRoutesRejectsSourcePathThatIsASymbolicLink(t *testing.T) {
+	tempDir := t.TempDir()
+	srcPath := filepath.Join(tempDir, "linked-web")
+	if err := os.Symlink(t.TempDir(), srcPath); err != nil {
+		t.Skipf("os.Symlink() unavailable: %v", err)
+	}
 
 	routes, _, err := ParseRoutes(slog.New(slog.NewTextHandler(io.Discard, nil)), srcPath, filepath.Join(tempDir, "dist"))
 	if err == nil {
