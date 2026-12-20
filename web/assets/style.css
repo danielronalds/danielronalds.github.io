@@ -7,6 +7,7 @@
 }
 
 body {
+	--page-padding: clamp(1rem, 5vw, 3rem);
 	box-sizing: border-box;
 	display: grid;
 	align-items: start;
@@ -14,7 +15,7 @@ body {
 	column-gap: clamp(1rem, 5vw, 2.5rem);
 	max-width: 66rem;
 	margin: 0 auto;
-	padding: clamp(1rem, 5vw, 3rem);
+	padding: var(--page-padding);
 	font: 1rem/1.55 system-ui, sans-serif;
 }
 
@@ -35,6 +36,11 @@ a:any-link {
 }
 
 .site-rail {
+	position: sticky;
+	inset-block-start: var(--page-padding);
+	box-sizing: border-box;
+	max-block-size: calc(100dvh - 2 * var(--page-padding));
+	overflow-y: auto;
 	padding-block-start: 0.4rem;
 	font-size: 0.78rem;
 }
