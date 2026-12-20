@@ -6,6 +6,8 @@ nav_weight: 20
 
 # Projects
 
+Some of the things I've built in my spare time, mostly to make my own life easier. These are some of my highlights, but more can be found on my [GitHub](https://www.github.com/danielronalds)
+
 ## [projman](https://github.com/danielronalds/projman)
 
 A CLI tool for managing projects on your local machine - A spiritual successor to Workflows
