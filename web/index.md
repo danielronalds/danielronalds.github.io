@@ -8,7 +8,7 @@ Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor i
 
 ## [Projects](/projects/)
 
-Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.
+Some of the things I've built in my spare time, mostly to make my own life easier.
 
 ## [Writing](/writing/)
 
