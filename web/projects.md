@@ -6,11 +6,11 @@ nav_weight: 20
 
 # Projects
 
-## [wade](https://github.com/danielronalds/wade)
+## [projman](https://github.com/danielronalds/projman)
 
-Web-based Agentic Development Environment designed for competent engineers
+A CLI tool for managing projects on your local machine - A spiritual successor to Workflows
 
-*Last updated 15 September 2026*
+*Last updated 10 May 2026*
 
 ## [dotfiles](https://github.com/danielronalds/dotfiles)
 
@@ -18,26 +18,26 @@ Dotfiles for my linux system
 
 *Last updated 17 September 2026*
 
+## [doom](https://github.com/danielronalds/doom)
+
+My doom emacs config
+
+*Last updated 20 December 2026*
+
 ## [nvim](https://github.com/danielronalds/nvim)
 
 My neovim config
 
 *Last updated 2 October 2026*
 
-## [projman](https://github.com/danielronalds/projman)
+## [wade](https://github.com/danielronalds/wade)
 
-A CLI tool for managing projects on your local machine - A spiritual successor to Workflows
+Web-based Agentic Development Environment designed for competent engineers
 
-*Last updated 10 May 2026*
+*Last updated 15 September 2026*
 
 ## [tgzi](https://github.com/danielronalds/tgzi)
 
 An interactive file picker for creating .tar.gz archives
 
 *Last updated 9 June 2024*
-
-## [fzf-wrapped](https://github.com/danielronalds/fzf-wrapped)
-
-A wrapper for `fzf` written in rust, for rust
-
-*Last updated 29 July 2024*
