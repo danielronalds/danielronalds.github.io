@@ -16,4 +16,4 @@ Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore.
 
 ## [Reading List](/reading-list/)
 
-Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
+Technical articles/essays that I've found particularly interesting and that have shaped the way I approach software engineering.
