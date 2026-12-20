@@ -13,6 +13,9 @@
 		}
 	</style>
 	<link rel="stylesheet" href="/assets/style.css">
+	{{- range .Navigation }}
+	<link rel="prefetch" href="{{ .URL }}">
+	{{- end }}
 </head>
 <body>
 	<header class="site-rail">
