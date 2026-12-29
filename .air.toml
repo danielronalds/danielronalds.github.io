@@ -2,7 +2,7 @@ tmp_dir = ".air"
 
 [build]
 cmd = "cd site-generator && mix blog.build"
-entrypoint = ["env", "-C", "site-generator", "mix", "blog.serve"]
+entrypoint = ["sh", "-c", "'cd site-generator && exec mix blog.serve \"$@\"'", "blog.serve"]
 include_dir = ["site", "site-generator/lib", "site-generator/config"]
 include_ext = ["*"]
 include_file = ["site-generator/mix.exs", "site-generator/mix.lock"]

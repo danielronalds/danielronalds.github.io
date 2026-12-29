@@ -4,10 +4,11 @@ This personal site uses an Elixir Mix project to turn Markdown from `site/` into
 
 ## Development
 
-Run Elixir 1.20.5 and Erlang/OTP 27 in the `elixir` Distrobox. Run `mise run setup` from the repository root to install Hex, Rebar and the generator's locked dependencies.
+Use Elixir 1.20.5 and Erlang/OTP 27 with `mix` on your PATH. If Distrobox is installed, enter the `elixir` container with `distrobox enter elixir` before running the development tasks.
 
-- `mise run dev` runs `mix blog.build` from `site-generator/` in the Distrobox to build the site.
-- `mise run test` runs `mix test --warnings-as-errors` in the Distrobox. CI also checks Elixir formatting.
+- `mise run setup` installs Hex, Rebar and the generator's locked dependencies.
+- `mise run dev` runs `mix blog.build` from `site-generator/` to build the site.
+- `mise run test` runs `mix test --warnings-as-errors`. CI also checks Elixir formatting.
 - `mise run serve` builds and serves the site with browser live reload at `http://127.0.0.1:8000`. Air proxies requests to the Elixir server on port `8011`.
 - The generator removes its destination directory before writing HTML. Use `dist/` or a dedicated temporary directory as the destination. `dist/` is generated and ignored by Git.
 
