@@ -3,7 +3,6 @@ defmodule Blog.Parsing.Markdown do
 
   @front_matter ~r/\A---[ \t]*\r?\n(.*?)^---[ \t]*\r?(?:\n|\z)/ms
 
-  @spec parse(Path.t()) :: {:ok, String.t()} | {:error, Exception.t()}
   def parse(path) do
     {markdown, _metadata} = read!(path)
 
@@ -27,7 +26,6 @@ defmodule Blog.Parsing.Markdown do
     error in [File.Error, ArgumentError] -> {:error, error}
   end
 
-  @spec read!(Path.t()) :: {String.t(), map()}
   def read!(path) do
     markdown =
       case File.read(path) do

@@ -17,6 +17,9 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: site-generator
 
     steps:
       - name: Check out repository
@@ -39,7 +42,7 @@ jobs:
       - name: Build site
         run: |
           mix blog.build
-          cp CNAME dist/CNAME
+          cp ../CNAME ../dist/CNAME
 
       - name: Upload site
         if: github.event_name != 'pull_request'

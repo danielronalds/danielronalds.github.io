@@ -13,11 +13,11 @@ defmodule Mix.Tasks.Blog.Build do
       mix blog.build
       mix blog.build <source> <destination>
 
-  Defaults to `web/` and `dist/`. The build clears the destination directory.
+  Defaults to `../site/` and `../dist/`. The build clears the destination directory.
   """
 
   @impl Mix.Task
-  def run([]), do: run(["web/", "dist/"])
+  def run([]), do: run(["../site/", "../dist/"])
 
   def run([source, destination]) do
     with {:ok, routes, navigation} <- Routes.parse(source, destination),

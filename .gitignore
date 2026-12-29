@@ -1,6 +1,6 @@
-dist/
-.air/
-/_build/
-/deps/
-/erl_crash.dump
-/tmp/
+/dist/
+/.air/
+_build/
+deps/
+erl_crash.dump
+tmp/

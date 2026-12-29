@@ -1,18 +1,30 @@
 [tools]
 air = "1.68.0"
 
+[tasks.setup]
+description = "Install the site generator dependencies in Distrobox"
+dir = "{{config_root}}/site-generator"
+run = [
+  "distrobox enter elixir -- mix local.hex --if-missing --force",
+  "distrobox enter elixir -- mix local.rebar --if-missing --force",
+  "distrobox enter elixir -- mix deps.get --check-locked",
+]
+
 [tasks.dev]
 description = "Build the site in the Elixir Distrobox"
+dir = "{{config_root}}/site-generator"
 run = "distrobox enter elixir -- mix blog.build"
 
 [tasks.test]
 description = "Run the Elixir tests in Distrobox"
+dir = "{{config_root}}/site-generator"
 run = "distrobox enter elixir -- mix test --warnings-as-errors"
 
 [tasks.serve]
 description = "Build and serve the site with browser live reload"
+dir = "{{config_root}}"
 run = '''
 app_port="${BLOG_APP_PORT:-8011}"
 exec distrobox enter elixir -- air --proxy.proxy_port "${BLOG_PROXY_PORT:-8000}" --proxy.app_port "$app_port" \
-  -- --addr "127.0.0.1:$app_port" dist/
+  -- --addr "127.0.0.1:$app_port"
 '''

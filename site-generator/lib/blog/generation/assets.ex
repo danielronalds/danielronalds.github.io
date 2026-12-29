@@ -1,7 +1,6 @@
 defmodule Blog.Generation.Assets do
   @moduledoc false
 
-  @spec copy!(Path.t(), Path.t()) :: :ok
   def copy!(source, destination) do
     assets = Path.join(source, "assets")
 

@@ -1,12 +1,12 @@
 # Project guide
 
-This personal site uses an Elixir Mix project to turn Markdown from `web/` into HTML in `dist/`.
+This personal site uses an Elixir Mix project to turn Markdown from `site/` into HTML in `dist/`.
 
 ## Development
 
-Run Elixir 1.20.5 and Erlang/OTP 27 in the `elixir` Distrobox. Install Hex, Rebar and the project's locked dependencies using the commands in the README.
+Run Elixir 1.20.5 and Erlang/OTP 27 in the `elixir` Distrobox. Run `mise run setup` from the repository root to install Hex, Rebar and the generator's locked dependencies.
 
-- `mise run dev` runs `mix blog.build` in the Distrobox to build the site.
+- `mise run dev` runs `mix blog.build` from `site-generator/` in the Distrobox to build the site.
 - `mise run test` runs `mix test --warnings-as-errors` in the Distrobox. CI also checks Elixir formatting.
 - `mise run serve` builds and serves the site with browser live reload at `http://127.0.0.1:8000`. Air proxies requests to the Elixir server on port `8011`.
 - The generator removes its destination directory before writing HTML. Use `dist/` or a dedicated temporary directory as the destination. `dist/` is generated and ignored by Git.
@@ -23,10 +23,10 @@ Open the proxy URL, `http://127.0.0.1:8020/` in this example, to get browser liv
 
 ## Source layout
 
-- `web/index.md` is the homepage. A nested `index.md` becomes its directory's `index.html`. Other pages get their own directory, so `web/posts/hello.md` becomes `dist/posts/hello/index.html`.
-- `lib/mix/tasks/blog/` contains the `blog.build` and `blog.serve` Mix tasks.
-- `lib/blog/parsing/` discovers routes and renders GitHub Flavoured Markdown. Route discovery skips hidden paths, symlinks and files without the lowercase `.md` extension, and rejects duplicate destinations. Markdown rendering allows raw HTML from repository-authored content. ExUnit tests live in `test/blog/parsing/`.
-- `lib/blog/generation.ex` writes pages using the shared EEx view in `web/templates/`. It copies `web/assets/` to `dist/assets/`, so templates and Markdown can use URLs such as `/assets/style.css`.
+- `site/index.md` is the homepage. A nested `index.md` becomes its directory's `index.html`. Other pages get their own directory, so `site/posts/hello.md` becomes `dist/posts/hello/index.html`.
+- `site-generator/` contains the Mix project. Its build and preview tasks live in `site-generator/lib/mix/tasks/blog/`.
+- `site-generator/lib/blog/parsing/` discovers routes and renders GitHub Flavoured Markdown. Route discovery skips hidden paths, symlinks and files without the lowercase `.md` extension, and rejects duplicate destinations. Markdown rendering allows raw HTML from repository-authored content. ExUnit tests live in `site-generator/test/blog/parsing/`.
+- `site-generator/lib/blog/generation.ex` writes pages using the shared EEx view in `site/templates/`. It copies `site/assets/` to `dist/assets/`, so templates and Markdown can use URLs such as `/assets/style.css`.
 
 ## Deployment
 

@@ -1,12 +1,12 @@
 tmp_dir = ".air"
 
 [build]
-cmd = "mix blog.build"
-entrypoint = ["mix", "blog.serve"]
-include_dir = ["web", "lib", "config"]
+cmd = "cd site-generator && mix blog.build"
+entrypoint = ["env", "-C", "site-generator", "mix", "blog.serve"]
+include_dir = ["site", "site-generator/lib", "site-generator/config"]
 include_ext = ["*"]
-include_file = ["mix.exs", "mix.lock"]
-exclude_dir = ["dist"]
+include_file = ["site-generator/mix.exs", "site-generator/mix.lock"]
+exclude_dir = ["dist", "site-generator/_build", "site-generator/deps", "site-generator/tmp"]
 stop_on_error = true
 
 [proxy]

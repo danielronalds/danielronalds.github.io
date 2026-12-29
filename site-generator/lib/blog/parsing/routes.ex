@@ -5,8 +5,6 @@ defmodule Blog.Parsing.Routes do
   alias Blog.Site.{NavigationLink, Route}
   require Logger
 
-  @spec parse(Path.t(), Path.t()) ::
-          {:ok, [Route.t()], [NavigationLink.t()]} | {:error, Exception.t()}
   def parse(source, destination) do
     case File.lstat!(source) do
       %File.Stat{type: :directory} -> :ok

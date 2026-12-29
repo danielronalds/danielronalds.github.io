@@ -10,9 +10,9 @@ defmodule Mix.Tasks.Blog.Serve do
   Serves the generated pages and assets.
 
       mix blog.serve
-      mix blog.serve --addr 127.0.0.1:8011 dist/
+      mix blog.serve --addr 127.0.0.1:8011 ../dist/
 
-  Defaults to `dist/` and `127.0.0.1:8000`.
+  Defaults to `../dist/` and `127.0.0.1:8000`.
   """
 
   @impl Mix.Task
@@ -21,7 +21,7 @@ defmodule Mix.Tasks.Blog.Serve do
 
     directory =
       case paths do
-        [] -> "dist/"
+        [] -> "../dist/"
         [directory] -> directory
         _extra -> Mix.raise("usage: mix blog.serve [--addr address] [<directory>]")
       end
