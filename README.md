@@ -16,4 +16,4 @@ distrobox enter elixir -- mix deps.get --check-locked
 - `mise run test` runs ExUnit with compiler warnings treated as errors.
 - `mise run serve` previews the site with live reload at <http://127.0.0.1:8000/>.
 
-Inside the Distrobox, use `mix blog web/ dist/` to build the site and `mix blog serve dist/` to serve the generated pages and assets. The build clears the destination before writing. The EEx template and Markdown are intended for trusted repository content.
+Inside the Distrobox, use `mix blog.build` to build the site and `mix blog.serve` to serve the generated pages and assets. The build clears the destination before writing. The EEx template and Markdown are intended for trusted repository content.

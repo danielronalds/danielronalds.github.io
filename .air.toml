@@ -1,8 +1,8 @@
 tmp_dir = ".air"
 
 [build]
-cmd = "mix blog web/ dist/"
-entrypoint = ["mix", "blog", "serve"]
+cmd = "mix blog.build"
+entrypoint = ["mix", "blog.serve"]
 include_dir = ["web", "lib", "config"]
 include_ext = ["*"]
 include_file = ["mix.exs", "mix.lock"]

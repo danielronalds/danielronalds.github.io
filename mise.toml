@@ -3,7 +3,7 @@ air = "1.68.0"
 
 [tasks.dev]
 description = "Build the site in the Elixir Distrobox"
-run = "distrobox enter elixir -- mix blog web/ dist/"
+run = "distrobox enter elixir -- mix blog.build"
 
 [tasks.test]
 description = "Run the Elixir tests in Distrobox"
