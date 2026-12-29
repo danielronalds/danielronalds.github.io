@@ -1,20 +1,18 @@
 [tools]
 air = "1.68.0"
-go = "1.26.3"
-gotestsum = "latest"
 
 [tasks.dev]
-description = "Run the project"
-run = "go run ./cmd/blog/ web/ dist/"
+description = "Build the site in the Elixir Distrobox"
+run = "distrobox enter elixir -- mix blog web/ dist/"
 
 [tasks.test]
-description = "Run the tests"
-run = "gotestsum -- ./..."
+description = "Run the Elixir tests in Distrobox"
+run = "distrobox enter elixir -- mix test --warnings-as-errors"
 
 [tasks.serve]
 description = "Build and serve the site with browser live reload"
 run = '''
 app_port="${BLOG_APP_PORT:-8011}"
-exec air --proxy.proxy_port "${BLOG_PROXY_PORT:-8000}" --proxy.app_port "$app_port" \
-  -- -addr "127.0.0.1:$app_port" dist/
+exec distrobox enter elixir -- air --proxy.proxy_port "${BLOG_PROXY_PORT:-8000}" --proxy.app_port "$app_port" \
+  -- --addr "127.0.0.1:$app_port" dist/
 '''

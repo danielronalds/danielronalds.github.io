@@ -94,7 +94,7 @@ defmodule Blog.Parsing.Routes do
       |> String.split()
       |> Enum.map_join(" ", fn word ->
         {initial, rest} = String.next_codepoint(word)
-        String.upcase(initial) <> rest
+        String.capitalize(initial) <> rest
       end)
 
     segment = URI.encode(folder, fn byte -> URI.char_unreserved?(byte) or byte in ~c":@&=+$" end)
