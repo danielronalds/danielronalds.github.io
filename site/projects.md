@@ -14,6 +14,18 @@ A CLI tool for managing projects on your local machine - A spiritual successor t
 
 *Last updated 10 May 2026*
 
+## [wade](https://github.com/danielronalds/wade)
+
+Web-based Agentic Development Environment designed for competent engineers
+
+*Last updated 21 December 2026*
+
+## [bookshelf](https://github.com/danielronalds/bookshelf)
+
+A plain-text reading ledger for tracking your reading
+
+*Last updated 1 January 2027*
+
 ## [dotfiles](https://github.com/danielronalds/dotfiles)
 
 Dotfiles for my linux system
@@ -31,15 +43,3 @@ My doom emacs config
 My neovim config
 
 *Last updated 2 October 2026*
-
-## [wade](https://github.com/danielronalds/wade)
-
-Web-based Agentic Development Environment designed for competent engineers
-
-*Last updated 15 September 2026*
-
-## [tgzi](https://github.com/danielronalds/tgzi)
-
-An interactive file picker for creating .tar.gz archives
-
-*Last updated 9 June 2024*
