@@ -75,7 +75,7 @@ def main() -> None:
 
     markdown = "\n\n".join(sections) + "\n"
     root = Path(__file__).resolve().parents[3]
-    destination = root / "web" / "projects.md"
+    destination = root / "site" / "projects.md"
     if destination.exists() and destination.read_text(encoding="utf-8") == markdown:
         return
 
