@@ -5,14 +5,17 @@ gotestsum = "latest"
 
 [tasks.dev]
 description = "Run the project"
-run = "go run ./cmd/blog/ web/ dist/"
+dir = "{{config_root}}/site-generator"
+run = "go run ./cmd/blog/ ../site/ ../dist/"
 
 [tasks.test]
 description = "Run the tests"
+dir = "{{config_root}}/site-generator"
 run = "gotestsum -- ./..."
 
 [tasks.serve]
 description = "Build and serve the site with browser live reload"
+dir = "{{config_root}}"
 run = '''
 app_port="${BLOG_APP_PORT:-8011}"
 exec air --proxy.proxy_port "${BLOG_PROXY_PORT:-8000}" --proxy.app_port "$app_port" \

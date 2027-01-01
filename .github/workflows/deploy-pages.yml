@@ -29,14 +29,15 @@ jobs:
       - name: Set up Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version-file: site-generator/go.mod
+          cache-dependency-path: site-generator/go.sum
 
       - name: Test
-        run: go test ./...
+        run: go -C site-generator test ./...
 
       - name: Build site
         run: |
-          go run ./cmd/blog/ web/ dist/
+          go -C site-generator run ./cmd/blog/ ../site/ ../dist/
           cp CNAME dist/CNAME
 
       - name: Configure GitHub Pages

@@ -1,11 +1,10 @@
 tmp_dir = ".air"
 
 [build]
-cmd = "go build -o .air/blog ./cmd/blog && ./.air/blog web/ dist/"
+cmd = "go -C site-generator build -o ../.air/blog ./cmd/blog && ./.air/blog site/ dist/"
 entrypoint = ["./.air/blog", "serve"]
-include_dir = ["web", "cmd", "internal"]
+include_dir = ["site", "site-generator"]
 include_ext = ["*"]
-include_file = ["go.mod", "go.sum"]
 exclude_dir = ["dist"]
 stop_on_error = true
 
